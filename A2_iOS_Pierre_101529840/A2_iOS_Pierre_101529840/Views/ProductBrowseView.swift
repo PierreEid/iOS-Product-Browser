@@ -85,10 +85,54 @@ struct ProductBrowseView: View {
                         .padding(.horizontal)
 
                         Spacer()
+
+                        // Navigation buttons
+                        HStack(spacing: 20) {
+                            Button(action: {
+                                if currentIndex > 0 {
+                                    currentIndex -= 1
+                                }
+                            }) {
+                                HStack {
+                                    Image(systemName: "chevron.left")
+                                    Text("Previous")
+                                }
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                                .background(currentIndex > 0 ? ContentView.orangeTheme : Color.gray.opacity(0.3))
+                                .foregroundColor(currentIndex > 0 ? .white : .gray)
+                                .cornerRadius(12)
+                            }
+                            .disabled(currentIndex == 0)
+
+                            Button(action: {
+                                if currentIndex < products.count - 1 {
+                                    currentIndex += 1
+                                }
+                            }) {
+                                HStack {
+                                    Text("Next")
+                                    Image(systemName: "chevron.right")
+                                }
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                                .background(currentIndex < products.count - 1 ? ContentView.orangeTheme : Color.gray.opacity(0.3))
+                                .foregroundColor(currentIndex < products.count - 1 ? .white : .gray)
+                                .cornerRadius(12)
+                            }
+                            .disabled(currentIndex >= products.count - 1)
+                        }
+                        .padding(.horizontal)
+                        .padding(.bottom, 20)
                     }
                 }
             }
             .navigationTitle("Browse Products")
+            .onChange(of: products.count) {
+                if currentIndex >= products.count && products.count > 0 {
+                    currentIndex = products.count - 1
+                }
+            }
         }
     }
 }
