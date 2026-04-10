@@ -10,22 +10,22 @@ struct ContentView: View {
 
     var body: some View {
         TabView {
-            Text("Browse")
+            ProductBrowseView()
                 .tabItem {
                     Label("Browse", systemImage: "square.grid.2x2")
                 }
 
-            Text("Products")
+            ProductListView()
                 .tabItem {
                     Label("Products", systemImage: "list.bullet")
                 }
 
-            Text("Search")
+            SearchProductView()
                 .tabItem {
                     Label("Search", systemImage: "magnifyingglass")
                 }
 
-            Text("Add")
+            AddProductView()
                 .tabItem {
                     Label("Add", systemImage: "plus.circle")
                 }
